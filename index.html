@@ -299,6 +299,19 @@
                 </div>
                 
                 <button onclick="resetFilters()" class="text-blue-600 text-xs hover:underline">إعادة تعيين</button>
+                <div class="relative mr-auto flex items-center">
+    <button id="manage-pass-btn" class="bg-gray-800 hover:bg-black text-white px-4 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-2 shadow-sm">
+        🔐 إدارة كلمات المرور
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+    </button>
+    
+    <div id="pass-dropdown-menu" class="hidden absolute top-full left-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-xl z-[100] overflow-hidden text-right">
+        <button onclick="openPassEditModal('ward1')" class="block w-full text-right px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 border-b border-gray-50">تغيير كلمة سر حراسة 1</button>
+        <button onclick="openPassEditModal('ward2')" class="block w-full text-right px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 border-b border-gray-50">تغيير كلمة سر حراسة 2</button>
+        <button onclick="openPassEditModal('ward3')" class="block w-full text-right px-4 py-3 text-sm font-bold text-gray-700 hover:bg-blue-50 border-b border-gray-50">تغيير كلمة سر حراسة 3</button>
+        <button onclick="openPassEditModal('secretariat')" class="block w-full text-right px-4 py-3 text-sm font-bold text-purple-700 hover:bg-purple-50">تغيير كلمة سر الكتابة</button>
+    </div>
+</div>
             </div>
 
             <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8">
@@ -375,37 +388,7 @@
                     </table>
                 </div>
             </div>
-<div id="admin-passwords-section" class="hidden bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden mb-8 max-w-7xl mx-auto">
-    <div class="p-5 border-b border-gray-100 bg-gray-50/50 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-            <span class="text-xl">🔐</span>
-            <h2 class="text-lg font-extrabold text-gray-800">إدارة كلمات مرور الطاقم</h2>
-        </div>
-        <span class="text-[10px] font-bold text-gray-400">تنبيه: التغيير يسري فوراً على الحراس والكاتب</span>
-    </div>
-    <div class="p-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50 text-center">
-            <label class="block text-[10px] font-black text-gray-500 mb-2">حراسة عامة 1</label>
-            <input type="text" id="pass-ward1" class="w-full px-3 py-2 rounded-lg border border-gray-200 font-mono text-center text-sm mb-3 focus:ring-2 focus:ring-blue-500 outline-none">
-            <button onclick="updateStaffPass('ward1')" class="w-full py-2 bg-blue-600 text-white rounded-lg text-[10px] font-black hover:bg-blue-700 transition-colors shadow-sm">تحديث</button>
-        </div>
-        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50 text-center">
-            <label class="block text-[10px] font-black text-gray-500 mb-2">حراسة عامة 2</label>
-            <input type="text" id="pass-ward2" class="w-full px-3 py-2 rounded-lg border border-gray-200 font-mono text-center text-sm mb-3 focus:ring-2 focus:ring-blue-500 outline-none">
-            <button onclick="updateStaffPass('ward2')" class="w-full py-2 bg-blue-600 text-white rounded-lg text-[10px] font-black hover:bg-blue-700 transition-colors shadow-sm">تحديث</button>
-        </div>
-        <div class="p-4 rounded-xl border border-gray-100 bg-gray-50 text-center">
-            <label class="block text-[10px] font-black text-gray-500 mb-2">حراسة عامة 3</label>
-            <input type="text" id="pass-ward3" class="w-full px-3 py-2 rounded-lg border border-gray-200 font-mono text-center text-sm mb-3 focus:ring-2 focus:ring-blue-500 outline-none">
-            <button onclick="updateStaffPass('ward3')" class="w-full py-2 bg-blue-600 text-white rounded-lg text-[10px] font-black hover:bg-blue-700 transition-colors shadow-sm">تحديث</button>
-        </div>
-        <div class="p-4 rounded-xl border border-purple-100 bg-purple-50 text-center">
-            <label class="block text-[10px] font-black text-purple-600 mb-2">الكتابة العامة</label>
-            <input type="text" id="pass-secretariat" class="w-full px-3 py-2 rounded-lg border border-purple-200 font-mono text-center text-sm mb-3 focus:ring-2 focus:ring-purple-500 outline-none text-purple-700">
-            <button onclick="updateStaffPass('secretariat')" class="w-full py-2 bg-purple-600 text-white rounded-lg text-[10px] font-black hover:bg-purple-700 transition-colors shadow-sm">تحديث</button>
-        </div>
-    </div>
-</div>
+
             <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 overflow-hidden relative">
                 <div class="flex items-center gap-2 mb-6">
                     <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center text-blue-600 text-lg">📸</div>
@@ -846,7 +829,7 @@
 
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
         import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
-   import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, doc, updateDoc, increment, deleteDoc, getDocs, arrayUnion, where, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
+   import { getFirestore, collection, addDoc, serverTimestamp, onSnapshot, query, orderBy, doc, updateDoc, increment, deleteDoc, getDocs, getDoc, arrayUnion, where, setDoc } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyD316ZLYh5lu1uWRlYUIvomXLQbxRvmFJc",
@@ -2710,50 +2693,65 @@ tr.setAttribute("data-hours", h); // لحفظ عدد الساعات للترتي
         const staffAlert = document.getElementById('staff-login-alert');
 
         if(btnStaffLoginConfirm) {
-            btnStaffLoginConfirm.addEventListener('click', () => {
+            btnStaffLoginConfirm.addEventListener('click', async () => {
                 const enteredPwd = document.getElementById('staff-pwd-input').value;
-               const correctPwd = (window.currentPasswords && window.currentPasswords[window.currentStaffRoleKey]) ? window.currentPasswords[window.currentStaffRoleKey] : staffPasswords[window.currentStaffRoleKey];
-                staffAlert.classList.add('hidden');
+                const roleKey = window.currentStaffRoleKey;
+                
+                // التأكد من وجود التنبيه قبل استخدامه
+                const sAlert = document.getElementById('staff-login-alert');
+                if(sAlert) sAlert.classList.add('hidden');
 
                 if (!enteredPwd) {
-                    staffAlert.innerText = "يرجى إدخال رمز المرور.";
-                    staffAlert.classList.remove('hidden');
+                    if(sAlert) {
+                        sAlert.innerText = "يرجى إدخال رمز المرور.";
+                        sAlert.classList.remove('hidden');
+                    }
                     return;
                 }
 
                 btnStaffLoginConfirm.innerText = "جاري التحقق...";
                 btnStaffLoginConfirm.disabled = true;
 
-                // محاكاة تأخير بسيط للشعور بالأمان
-                setTimeout(() => {
+                try {
+                    // قراءة مباشرة من Firebase
+                    const dRef = doc(db, "settings", "passwords");
+                    const dSnap = await getDoc(dRef);
+                    
+                    let correctPwd = "";
+                    if (dSnap.exists()) {
+                        correctPwd = dSnap.data()[roleKey];
+                    } else {
+                        const defaults = { 'ward1': 'W1-2026', 'ward2': 'W2-2026', 'ward3': 'W3-2026', 'secretariat': 'SEC-2026' };
+                        correctPwd = defaults[roleKey];
+                    }
+
                     if (enteredPwd === correctPwd) {
-                        // الكلمة صحيحة! نغلق شاشة القفل ونفتح الواجهة المناسبة
                         document.getElementById('staff-login-modal').classList.add('hidden');
                         document.getElementById('landing-section').classList.add('hidden');
                         
-                        if (window.currentStaffRoleKey.startsWith('ward')) {
-                            // فتح واجهة الحراسة العامة
+                        if (roleKey.startsWith('ward')) {
                             document.getElementById('ward-dashboard-section').classList.remove('hidden');
-                            // تحميل بيانات الطلبة للحارس العام
-                            if(typeof window.loadWardDashboard === 'function') {
-                                window.loadWardDashboard(); 
-                            }
-                      } else if (window.currentStaffRoleKey === 'secretariat') {
-                            // فتح واجهة الكتابة
+                            if(typeof window.loadWardDashboard === 'function') window.loadWardDashboard(); 
+                        } else if (roleKey === 'secretariat') {
                             document.getElementById('secretariat-dashboard-section').classList.remove('hidden');
-                            if(typeof window.loadSecretariatDashboard === 'function') {
-                                window.loadSecretariatDashboard(); 
-                            }
+                            if(typeof window.loadSecretariatDashboard === 'function') window.loadSecretariatDashboard(); 
                         }
                     } else {
-                        // الكلمة خاطئة
-                        staffAlert.innerText = "رمز المرور غير صحيح. يرجى المحاولة مجدداً.";
-                        staffAlert.classList.remove('hidden');
+                        if(sAlert) {
+                            sAlert.innerText = "رمز المرور غير صحيح.";
+                            sAlert.classList.remove('hidden');
+                        }
                     }
-                    
+                } catch (e) {
+                    console.error(e);
+                    if(sAlert) {
+                        sAlert.innerText = "حدث خطأ في الاتصال.";
+                        sAlert.classList.remove('hidden');
+                    }
+                } finally {
                     btnStaffLoginConfirm.innerText = "دخول";
                     btnStaffLoginConfirm.disabled = false;
-                }, 800);
+                }
             });
         }
         // ==========================================
@@ -3105,32 +3103,111 @@ window.confirmTaskAndAddHours = async (studentId, studentName, wardName) => {
             document.getElementById('landing-section').classList.remove('hidden');
         });
         // --- وظائف إدارة كلمات المرور للمدير ---
-        window.loadStaffPasswords = async () => {
-            try {
-                const docRef = doc(db, "settings", "passwords");
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    const data = docSnap.data();
-                    window.currentPasswords = data;
-                    if(document.getElementById('pass-ward1')) document.getElementById('pass-ward1').value = data.ward1 || 'W1-2026';
-                    if(document.getElementById('pass-ward2')) document.getElementById('pass-ward2').value = data.ward2 || 'W2-2026';
-                    if(document.getElementById('pass-ward3')) document.getElementById('pass-ward3').value = data.ward3 || 'W3-2026';
-                    if(document.getElementById('pass-secretariat')) document.getElementById('pass-secretariat').value = data.secretariat || 'SEC-2026';
-                } else {
-                    window.currentPasswords = { ward1: 'W1-2026', ward2: 'W2-2026', ward3: 'W3-2026', secretariat: 'SEC-2026' };
-                }
-            } catch (e) { console.error("خطأ في جلب الكلمات:", e); }
-        };
+       
+        // كود تشغيل قائمة كلمات المرور المنسدلة
+        // --- نظام إدارة كلمات المرور الجديد ---
+let currentRoleToEdit = ""; 
 
-        window.updateStaffPass = async (role) => {
-            const newVal = document.getElementById(`pass-${role}`).value;
-            if(!newVal) return alert("يرجى إدخال كلمة مرور!");
-            try {
-                await setDoc(doc(db, "settings", "passwords"), { [role]: newVal }, { merge: true });
-                alert("✅ تم تحديث كلمة المرور بنجاح");
-                window.loadStaffPasswords();
-            } catch (e) { alert("فشل التحديث: " + e.message); }
-        };
+// 1. دالة لفتح النافذة وتحديد من سنغير له (حراسة 1، 2..)
+window.openPassEditModal = (role) => {
+    currentRoleToEdit = role;
+    const names = { 'ward1': 'الحراسة العامة 1', 'ward2': 'الحراسة العامة 2', 'ward3': 'الحراسة العامة 3', 'secretariat': 'الكتابة العامة' };
+    
+    document.getElementById('role-display-name').innerText = "تعديل: " + names[role];
+    document.getElementById('new-staff-pass-input').value = ""; // تصفير الحقل
+    document.getElementById('pass-dropdown-menu').classList.add('hidden'); // إغلاق القائمة
+    document.getElementById('edit-password-modal').classList.remove('hidden'); // فتح النافذة
+};
+
+// 2. دالة لإغلاق النافذة
+window.closePassModal = () => {
+    document.getElementById('edit-password-modal').classList.add('hidden');
+};
+
+// 3. برمجة زر "تحديث الآن" الموجود داخل النافذة
+document.getElementById('confirm-update-pass-btn')?.addEventListener('click', async () => {
+    const oldVal = document.getElementById('old-staff-pass-input').value.trim();
+    const newVal = document.getElementById('new-staff-pass-input').value.trim();
+    const confVal = document.getElementById('confirm-staff-pass-input').value.trim();
+    
+    if(!oldVal || !newVal || !confVal) return alert("يرجى ملء جميع الحقول!");
+    if(newVal !== confVal) return alert("كلمة السر الجديدة وتأكيدها غير متطابقين!");
+
+    const btn = document.getElementById('confirm-update-pass-btn');
+    btn.innerText = "جاري التحقق والحفظ...";
+    btn.disabled = true;
+
+    try {
+        // 1. جلب كلمة السر الحالية من Firebase للتأكد
+        const dRef = doc(db, "settings", "passwords");
+        const dSnap = await getDoc(dRef);
+        
+        if (dSnap.exists()) {
+            const currentActualPass = dSnap.data()[currentRoleToEdit];
+            
+            // 2. التحقق: هل الكلمة القديمة المدخلة صحيحة؟
+            if (oldVal !== currentActualPass) {
+                alert("❌ كلمة السر القديمة غير صحيحة!");
+                btn.innerText = "تحديث الآن";
+                btn.disabled = false;
+                return;
+            }
+        }
+
+        // 3. إذا كانت صحيحة، نقوم بالتحديث
+        await setDoc(doc(db, "settings", "passwords"), { [currentRoleToEdit]: newVal }, { merge: true });
+        alert("✅ تم تغيير كلمة السر بنجاح!");
+        closePassModal();
+        
+        // تصفير الحقول بعد النجاح
+        document.getElementById('old-staff-pass-input').value = "";
+        document.getElementById('new-staff-pass-input').value = "";
+        document.getElementById('confirm-staff-pass-input').value = "";
+
+    } catch (e) {
+        alert("❌ حدث خطأ: " + e.message);
+    } finally {
+        btn.innerText = "تحديث الآن";
+        btn.disabled = false;
+    }
+});
+const managePassBtn = document.getElementById('manage-pass-btn');
+const passDropdownMenu = document.getElementById('pass-dropdown-menu');
+
+if(managePassBtn) {
+    managePassBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        passDropdownMenu.classList.toggle('hidden');
+    });
+}
+
+// إغلاق القائمة إذا ضغط المستخدم في أي مكان آخر
+document.addEventListener('click', (e) => {
+    if (passDropdownMenu && !passDropdownMenu.contains(e.target) && e.target !== managePassBtn) {
+        passDropdownMenu.classList.add('hidden');
+    }
+});
     </script>
+ <div id="edit-password-modal" class="hidden fixed inset-0 z-[150] flex items-center justify-center bg-gray-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl shadow-2xl w-full max-w-sm overflow-hidden text-right transform transition-all">
+        <div class="p-6 bg-gray-800 text-white flex justify-between items-center">
+            <h2 id="modal-pass-title" class="text-lg font-black">تغيير كلمة المرور</h2>
+            <button onclick="closePassModal()" class="text-white text-2xl">&times;</button>
+        </div>
+        <div class="p-8 text-center space-y-4">
+            <p id="role-display-name" class="text-blue-600 font-bold mb-2 text-sm"></p>
+            
+            <input type="password" id="old-staff-pass-input" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-red-400 outline-none text-center font-bold" placeholder="كلمة السر القديمة">
+            
+            <input type="password" id="new-staff-pass-input" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none text-center font-bold" placeholder="كلمة السر الجديدة">
+            
+            <input type="password" id="confirm-staff-pass-input" class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:ring-2 focus:ring-blue-500 outline-none text-center font-bold" placeholder="تأكيد الكلمة الجديدة">
+            
+            <button id="confirm-update-pass-btn" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-black py-3 rounded-xl shadow-lg mt-4 transition-all">
+                تحديث الآن
+            </button>
+        </div>
+    </div>
+</div>
 </body>
 </html>
